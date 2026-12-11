@@ -1,0 +1,3 @@
+/home/smok/Dev/Saze/build/CMakeFiles/Saze.dir
+/home/smok/Dev/Saze/build/CMakeFiles/edit_cache.dir
+/home/smok/Dev/Saze/build/CMakeFiles/rebuild_cache.dir
