@@ -1,4 +1,5 @@
 # Saze.
+
 ### A from-scratch, CPU-rendered 3D game engine written in C++.
 
 ---
@@ -63,6 +64,7 @@ The framebuffer will be maintained in system memory and presented through the na
 ## 03 — Development Roadmap
 
 ### Phase 1 — Window & Platform Foundation
+
 Estimated duration: 1 week
 
 - [x] Set up development environment.
@@ -80,16 +82,17 @@ Estimated duration: 1 week
 
 **Resources**
 
-Xlib Programming Manual  
-https://tronche.com/gui/x/xlib/
+Xlib Programming Manual
+[https://tronche.com/gui/x/xlib/](https://tronche.com/gui/x/xlib/)
 
-Xlib Documentation  
-https://www.x.org/releases/current/doc/libX11/libX11/libX11.html
+Xlib Documentation
+[https://www.x.org/releases/current/doc/libX11/libX11/libX11.html](https://www.x.org/releases/current/doc/libX11/libX11/libX11.html)
 
-CMake Tutorial  
-https://cmake.org/cmake/help/latest/guide/tutorial/index.html
+CMake Tutorial
+[https://cmake.org/cmake/help/latest/guide/tutorial/index.html](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
 
 ### Phase 2 — Framebuffer & Pixel Rendering
+
 Estimated duration: 1 week
 
 - [ ] Understand RGB and RGBA pixel formats.
@@ -107,13 +110,14 @@ Estimated duration: 1 week
 
 **Resources**
 
-Computer Graphics from Scratch  
-https://gabrielgambetta.com/computer-graphics-from-scratch/
+Computer Graphics from Scratch
+[https://gabrielgambetta.com/computer-graphics-from-scratch/](https://gabrielgambetta.com/computer-graphics-from-scratch/)
 
-XImage Documentation  
-https://www.x.org/releases/current/doc/libX11/libX11/libX11.html
+XImage Documentation
+[https://www.x.org/releases/current/doc/libX11/libX11/libX11.html](https://www.x.org/releases/current/doc/libX11/libX11/libX11.html)
 
 ### Phase 3 — 2D Software Rasterizer
+
 Estimated duration: 2 weeks
 
 - [ ] Implement pixel drawing.
@@ -133,16 +137,17 @@ Estimated duration: 2 weeks
 
 **Resources**
 
-Computer Graphics from Scratch  
-https://gabrielgambetta.com/computer-graphics-from-scratch/
+Computer Graphics from Scratch
+[https://gabrielgambetta.com/computer-graphics-from-scratch/](https://gabrielgambetta.com/computer-graphics-from-scratch/)
 
-Scratchapixel  
-https://www.scratchapixel.com/
+Scratchapixel
+[https://www.scratchapixel.com/](https://www.scratchapixel.com/)
 
-Rasterizing Curves — Alois Zingl  
-https://zingl.github.io/Bresenham.pdf
+Rasterizing Curves — Alois Zingl
+[https://zingl.github.io/Bresenham.pdf](https://zingl.github.io/Bresenham.pdf)
 
 ### Phase 4 — Mathematics Foundation
+
 Estimated duration: 2 weeks
 
 - [ ] Implement a 2D vector.
@@ -166,16 +171,17 @@ Estimated duration: 2 weeks
 
 **Resources**
 
-3D Math Primer for Graphics and Game Development  
-https://gamemath.com/
+3D Math Primer for Graphics and Game Development
+[https://gamemath.com/](https://gamemath.com/)
 
-LearnOpenGL — Mathematics  
-https://learnopengl.com/Getting-started/Transformations
+LearnOpenGL — Mathematics
+[https://learnopengl.com/Getting-started/Transformations](https://learnopengl.com/Getting-started/Transformations)
 
-Scratchapixel — Mathematics  
-https://www.scratchapixel.com/
+Scratchapixel — Mathematics
+[https://www.scratchapixel.com/](https://www.scratchapixel.com/)
 
 ### Phase 5 — 3D Software Rendering Pipeline
+
 Estimated duration: 3 weeks
 
 - [ ] Understand vertices and triangles.
@@ -200,16 +206,17 @@ Estimated duration: 3 weeks
 
 **Resources**
 
-Scratchapixel — Rendering  
-https://www.scratchapixel.com/
+Scratchapixel — Rendering
+[https://www.scratchapixel.com/](https://www.scratchapixel.com/)
 
-Computer Graphics from Scratch  
-https://gabrielgambetta.com/computer-graphics-from-scratch/
+Computer Graphics from Scratch
+[https://gabrielgambetta.com/computer-graphics-from-scratch/](https://gabrielgambetta.com/computer-graphics-from-scratch/)
 
-TinyRenderer  
-https://github.com/ssloy/tinyrenderer
+TinyRenderer
+[https://github.com/ssloy/tinyrenderer](https://github.com/ssloy/tinyrenderer)
 
 ### Phase 6 — Materials, Textures & Lighting
+
 Estimated duration: 3 weeks
 
 - [ ] Implement vertex normals.
@@ -233,16 +240,17 @@ Estimated duration: 3 weeks
 
 **Resources**
 
-LearnOpenGL — Lighting  
-https://learnopengl.com/Lighting/Basic-Lighting
+LearnOpenGL — Lighting
+[https://learnopengl.com/Lighting/Basic-Lighting](https://learnopengl.com/Lighting/Basic-Lighting)
 
-Scratchapixel — Shading  
-https://www.scratchapixel.com/
+Scratchapixel — Shading
+[https://www.scratchapixel.com/](https://www.scratchapixel.com/)
 
-Physically Based Rendering  
-https://pbr-book.org/
+Physically Based Rendering
+[https://pbr-book.org/](https://pbr-book.org/)
 
 ### Phase 7 — 3D Model Loading
+
 Estimated duration: 2 weeks
 
 - [ ] Understand the Wavefront OBJ format.
@@ -264,13 +272,14 @@ Estimated duration: 2 weeks
 
 **Resources**
 
-Wavefront OBJ Format  
-https://paulbourke.net/dataformats/obj/
+Wavefront OBJ Format
+[https://paulbourke.net/dataformats/obj/](https://paulbourke.net/dataformats/obj/)
 
-Blender Manual  
-https://docs.blender.org/manual/en/latest/
+Blender Manual
+[https://docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/)
 
 ### Phase 8 — Scene & Entity System
+
 Estimated duration: 2 weeks
 
 - [ ] Create a scene class.
@@ -290,6 +299,7 @@ Estimated duration: 2 weeks
 **Outcome:** A structured 3D world containing multiple objects, cameras and transforms.
 
 ### Phase 9 — Input & Camera System
+
 Estimated duration: 1 week
 
 - [ ] Handle keyboard input.
@@ -308,6 +318,7 @@ Estimated duration: 1 week
 **Outcome:** Interactive 3D navigation and control.
 
 ### Phase 10 — Collision Detection & Physics
+
 Estimated duration: 3 weeks
 
 - [ ] Understand collision detection.
@@ -330,13 +341,14 @@ Estimated duration: 3 weeks
 
 **Resources**
 
-Real-Time Collision Detection  
-https://realtimecollisiondetection.net/
+Real-Time Collision Detection
+[https://realtimecollisiondetection.net/](https://realtimecollisiondetection.net/)
 
-Game Physics  
-https://gafferongames.com/
+Game Physics
+[https://gafferongames.com/](https://gafferongames.com/)
 
 ### Phase 11 — Engine Systems
+
 Estimated duration: 3 weeks
 
 - [ ] Implement an engine lifecycle.
@@ -357,6 +369,7 @@ Estimated duration: 3 weeks
 **Outcome:** A reusable engine architecture capable of running complete applications.
 
 ### Phase 12 — Performance & Optimization
+
 Estimated duration: 2 weeks
 
 - [ ] Profile rasterization performance.
@@ -379,16 +392,17 @@ Estimated duration: 2 weeks
 
 **Resources**
 
-Agner Fog Optimization Manuals  
-https://www.agner.org/optimize/
+Agner Fog Optimization Manuals
+[https://www.agner.org/optimize/](https://www.agner.org/optimize/)
 
-Intel Intrinsics Guide  
-https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html
+Intel Intrinsics Guide
+[https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html)
 
-Valgrind Documentation  
-https://valgrind.org/docs/manual/manual.html
+Valgrind Documentation
+[https://valgrind.org/docs/manual/manual.html](https://valgrind.org/docs/manual/manual.html)
 
 ### Phase 13 — Cross-Platform Support & Release
+
 Estimated duration: 3+ weeks
 
 - [ ] Finalize the platform abstraction layer.
@@ -527,27 +541,27 @@ Study existing rendering engines and graphics implementations to understand thei
 
 **TinyRenderer**  
 A small software renderer demonstrating the fundamentals of 3D rendering.  
-https://github.com/ssloy/tinyrenderer
+[https://github.com/ssloy/tinyrenderer](https://github.com/ssloy/tinyrenderer)
 
 **Scratchapixel**  
 Computer graphics, rendering and mathematics tutorials.  
-https://www.scratchapixel.com/
+[https://www.scratchapixel.com/](https://www.scratchapixel.com/)
 
 **Computer Graphics from Scratch**  
 A practical introduction to rendering algorithms.  
-https://gabrielgambetta.com/computer-graphics-from-scratch/
+[https://gabrielgambetta.com/computer-graphics-from-scratch/](https://gabrielgambetta.com/computer-graphics-from-scratch/)
 
 **The Cherno — Game Engine Series**  
 Game engine architecture and systems programming.  
-https://www.youtube.com/@TheCherno
+[https://www.youtube.com/@TheCherno](https://www.youtube.com/@TheCherno)
 
 **Real-Time Collision Detection**  
 Collision detection algorithms and spatial mathematics.  
-https://realtimecollisiondetection.net/
+[https://realtimecollisiondetection.net/](https://realtimecollisiondetection.net/)
 
 **Game Physics**  
 Physics simulation and fixed timestep concepts.  
-https://gafferongames.com/
+[https://gafferongames.com/](https://gafferongames.com/)
 
 ---
 
