@@ -1,1 +1,0 @@
---out-path /home/smok/Dev/Saze/build/gladsources/glad_gl_core_33 --api gl:core=4.1 --reproducible c
