@@ -1,0 +1,10 @@
+#!/bin/bash
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+cmake -S "$ROOT" -B "$ROOT/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Debug || exit 1
+
+cmake --build "$ROOT/build" --parallel || exit 1
+
+exec "$ROOT/build/Saze" "$@"
