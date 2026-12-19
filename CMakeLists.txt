@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.20)
 
 project(Saze
@@ -13,20 +12,21 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(FetchContent)
 
-# SDL3 configuration
-set(SDL_SHARED ON CACHE BOOL "" FORCE)
-set(SDL_STATIC OFF CACHE BOOL "" FORCE)
-set(SDL_TESTS OFF CACHE BOOL "" FORCE)
-set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
+# GLFW configuration
+set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_X11 ON CACHE BOOL "" FORCE)
+set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
 
 FetchContent_Declare(
-    SDL3
-    GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-    GIT_TAG release-3.2.0
+    glfw
+    GIT_REPOSITORY https://github.com/glfw/glfw.git
+    GIT_TAG 3.4
     GIT_SHALLOW TRUE
 )
 
-FetchContent_MakeAvailable(SDL3)
+FetchContent_MakeAvailable(glfw)
 
 # GLAD configuration
 FetchContent_Declare(
@@ -43,13 +43,12 @@ add_subdirectory(${glad_SOURCE_DIR}/cmake glad_cmake)
 glad_add_library(glad_gl_core_33
     STATIC
     REPRODUCIBLE
-    API gl:core=4.1
+    API gl:core=3.3
 )
 
 # Saze executable
 add_executable(Saze
     src/main.cpp
-    src/platform/window.cpp
 )
 
 target_include_directories(Saze PRIVATE
@@ -57,6 +56,6 @@ target_include_directories(Saze PRIVATE
 )
 
 target_link_libraries(Saze PRIVATE
-    SDL3::SDL3
+    glfw
     glad_gl_core_33
 )
