@@ -6,6 +6,7 @@
 #include <glm/mat4x4.hpp> // glm::mat4
 #include <glm/gtc/matrix_transform.hpp> // glm::translate, glm::rotate, glm::scale, glm::perspective
 #include <iostream>
+#include <fstream>
 
 using namespace std;
 
@@ -24,21 +25,11 @@ unsigned int VBO;
 unsigned int VAO;
 unsigned int EBO;
 
-const char *vertexShaderSource = "#version 330 core\n"
-    "layout (location = 0) in vec3 aPos;\n"
-    "void main()\n"
-    "{\n"
-    "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
-    "}\0";
 unsigned int vertexShader;
+string vertexCode;
 
-const char *fragmentShaderSource = "#version 330 core\n"
-    "out vec4 FragColor;\n"
-    "void main()\n"
-    "{\n"
-    "FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
-    "}\n";
 unsigned int fragmentShader;
+string fragmentCode;
 
 unsigned int shaderProgram;
 
@@ -51,7 +42,42 @@ void processInput(GLFWwindow *window)
     }
 }
 
+void VertexFile(){
+    ifstream VertexFile("src/vertexShader.vert");
+    string VertexCode;
+
+    if (!VertexFile.is_open()) {
+        cerr << "Failed to open vertexShader.vert" << endl;
+        return;
+    }
+
+    while (getline(VertexFile, VertexCode)){
+        vertexCode = vertexCode + VertexCode + "\n";
+    }
+
+    VertexFile.close();
+}
+void FragmentFile(){
+    ifstream FragmentFile("src/fragmentShader.frag");
+    string FragmentCode;
+
+    if (!FragmentFile.is_open()) {
+        cerr << "Failed to open fragmentShader.frag" << endl;
+        return;
+    }
+    while (getline(FragmentFile, FragmentCode)){
+        fragmentCode = fragmentCode + FragmentCode + "\n";
+    }
+    FragmentFile.close();
+}
+
 int main() {
+    VertexFile();
+    FragmentFile();
+    if (vertexCode.empty() || fragmentCode.empty()) {
+        cerr << "Shader source is empty!" << endl;
+        return -1;
+    }
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -87,11 +113,14 @@ int main() {
 
     vertexShader = glCreateShader(GL_VERTEX_SHADER);    
 
-    glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
+    const char* vertexSource = vertexCode.c_str();
+    glShaderSource(vertexShader, 1, &vertexSource, NULL);
     glCompileShader(vertexShader);
+    
 
+    const char* fragmentSource = fragmentCode.c_str();
     fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
+    glShaderSource(fragmentShader, 1, &fragmentSource, NULL);
     glCompileShader(fragmentShader);
 
     shaderProgram = glCreateProgram();
