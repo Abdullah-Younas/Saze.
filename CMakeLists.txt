@@ -49,6 +49,7 @@ glad_add_library(glad_gl_core_33
 # Saze executable
 add_executable(Saze
     src/main.cpp
+    src/graphics/SHADER.cpp
 )
 
 target_include_directories(Saze PRIVATE
