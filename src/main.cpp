@@ -35,17 +35,18 @@ unsigned int EBO;
 unsigned int texture1;
 unsigned int texture2;
 
+
 void Texture_Gen(){
     glGenTextures(1, &texture1);
     glGenTextures(1, &texture2);
+
+    // texture 1
+    glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture1);
-    glBindTexture(GL_TEXTURE_2D, texture2);
-    // set the texture wrapping/filtering options (on the currently bound texture object)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);	
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    // load and generate the texture
     stbi_set_flip_vertically_on_load(true);
     unsigned char *data = stbi_load("src/assets/wall.jpg", &texW, &texH, &nrChannels, STBI_rgb);
     if (data)
@@ -55,7 +56,27 @@ void Texture_Gen(){
     }
     else
     {
-        std::cout << "Failed to load texture: " << stbi_failure_reason() << std::endl;
+        std::cout << "Failed to load texture 1: " << stbi_failure_reason() << std::endl;
+    }
+    stbi_image_free(data);
+
+    // texture 2
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, texture2);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);	
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    //stbi_set_flip_vertically_on_load(true); //Apply if texture flipped or something
+    data = stbi_load("src/assets/me.jpg", &texW, &texH, &nrChannels, STBI_rgb);
+    if (data)
+    {
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, texW, texH, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+        glGenerateMipmap(GL_TEXTURE_2D);
+    }
+    else
+    {
+        std::cout << "Failed to load texture 2: " << stbi_failure_reason() << std::endl;
     }
     stbi_image_free(data);
 }
@@ -127,7 +148,8 @@ int main() {
     glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, borderColor);
 
     sazeshader.use();
-    sazeshader.setInt("ourTexture", 0);
+    sazeshader.setInt("texture1", 0);
+    sazeshader.setInt("texture1", 1);
     
     while(!glfwWindowShouldClose(window))
     {
@@ -138,8 +160,14 @@ int main() {
         glClearColor(0.0f,0.0f,0.0f,1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
+        //Texture rendering
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, texture1);
+
+        glActiveTexture(GL_TEXTURE1);
+        glBindTexture(GL_TEXTURE_2D, texture2);
+
+        //Vertex array of elements
         glBindVertexArray(VAO);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
