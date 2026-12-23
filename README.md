@@ -44,53 +44,11 @@ The objective is to develop a modular engine while understanding the underlying 
 
 ## ~~Phase 1 — Window & Platform Foundation~~
 
-## Phase 2 — OpenGL Rendering Foundation
+## ~~Phase 2 — OpenGL Rendering Foundation~~
 
-**Estimated duration: 2 weeks**
+## ~~Phase 3 — Shaders & First Geometry~~
 
-- Understand the graphics pipeline.
-- Understand OpenGL state.
-- Understand CPU/GPU communication.
-- Vertex data and attributes.
-- VBO, VAO and EBO.
-- GPU memory and data transfer.
-- Drawing commands.
-- Renderer abstraction.
-
-**Outcome:** Saze can submit geometry to the GPU.
-
-## Phase 3 — Shaders & First Geometry
-
-**Estimated duration: 2 weeks**
-
-- Vertex shaders.
-- Fragment shaders.
-- GLSL.
-- Shader compilation and linking.
-- Uniforms.
-- Shader management.
-- Triangle rendering.
-- Indexed drawing.
-- Basic shader error handling.
-
-**Outcome:** A functional shader-based rendering system.
-
-## Phase 4 — Mathematics Foundation
-
-**Estimated duration: 2 weeks**
-
-- 2D and 3D vectors.
-- Dot and cross products.
-- Normalization.
-- 3×3 and 4×4 matrices.
-- Matrix multiplication.
-- Translation, rotation and scaling.
-- Homogeneous coordinates.
-- Coordinate spaces.
-- Model, view and projection matrices.
-- Perspective projection.
-
-**Outcome:** A custom mathematics library for 3D graphics and gameplay.
+## ~~Phase 4 — Mathematics Foundation~~
 
 ## Phase 5 — 3D Rendering Pipeline
 
