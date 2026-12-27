@@ -216,6 +216,25 @@ void Engine::RenderGL()
 
     gl.lightingShader->setVec3("lightPos", gl.lightPos);
     gl.lightingShader->setVec3("viewPos", camera.Position);
+    
+    //Material
+    gl.lightingShader->setVec3("material.ambient", 1.0f, 0.5f, 0.31f);
+    gl.lightingShader->setVec3("material.diffuse", 1.0f, 0.5f, 0.31f);
+    gl.lightingShader->setVec3("material.specular", 0.5f, 0.5f, 0.5f);
+    gl.lightingShader->setFloat("material.shininess", 32.0f);
+
+    //Lighting
+    glm::vec3 lightColor;
+    lightColor.x = sin(glfwGetTime() * 2.0f);
+    lightColor.y = sin(glfwGetTime() * 0.7f);
+    lightColor.z = sin(glfwGetTime() * 1.3f);
+    
+    glm::vec3 diffuseColor = lightColor   * glm::vec3(0.5f); 
+    glm::vec3 ambientColor = diffuseColor * glm::vec3(0.2f); 
+    
+    gl.lightingShader->setVec3("light.ambient",  ambientColor);
+    gl.lightingShader->setVec3("light.diffuse",  diffuseColor); // darken diffuse light a bit
+    gl.lightingShader->setVec3("light.specular", 1.0f, 1.0f, 1.0f); 
 
     gl.lightingShader->setMat4("projection", projection);
     gl.lightingShader->setMat4("view", view);
@@ -229,6 +248,8 @@ void Engine::RenderGL()
     glDrawArrays(GL_TRIANGLES, 0, 36);
 
     gl.lightCubeShader->use();
+
+    gl.lightCubeShader->setVec3("lightColor", diffuseColor);
 
     gl.lightCubeShader->setMat4("projection", projection);
     gl.lightCubeShader->setMat4("view", view);
