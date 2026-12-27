@@ -51,6 +51,7 @@ add_executable(Saze
     src/main.cpp
     src/graphics/SHADER.cpp
     src/camera/Camera.cpp
+    src/Engine/Engine.cpp
 )
 
 target_include_directories(Saze PRIVATE
