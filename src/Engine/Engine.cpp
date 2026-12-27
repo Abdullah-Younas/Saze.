@@ -1,5 +1,7 @@
 
 #include "Engine.h"
+#include "GLFW/glfw3.h"
+#include "glad/gl.h"
 #include <iostream>
 #define STB_IMAGE_IMPLEMENTATION
 #include "../stb_image.h"
@@ -9,47 +11,47 @@ static constexpr unsigned int SCR_WIDTH = 800;
 static constexpr unsigned int SCR_HEIGHT = 600;
 
 static float vertices[] = {
-    -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
-     0.5f, -0.5f, -0.5f,  1.0f, 0.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-    -0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
-    -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
+-0.5f, -0.5f, -0.5f,  0.0f,  0.0f, -1.0f,
+0.5f, -0.5f, -0.5f,  0.0f,  0.0f, -1.0f, 
+0.5f,  0.5f, -0.5f,  0.0f,  0.0f, -1.0f, 
+0.5f,  0.5f, -0.5f,  0.0f,  0.0f, -1.0f, 
+-0.5f,  0.5f, -0.5f,  0.0f,  0.0f, -1.0f, 
+-0.5f, -0.5f, -0.5f,  0.0f,  0.0f, -1.0f, 
 
-    -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-     0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 1.0f,
-    -0.5f,  0.5f,  0.5f,  0.0f, 1.0f,
-    -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
+-0.5f, -0.5f,  0.5f,  0.0f,  0.0f, 1.0f,
+0.5f, -0.5f,  0.5f,  0.0f,  0.0f, 1.0f,
+0.5f,  0.5f,  0.5f,  0.0f,  0.0f, 1.0f,
+0.5f,  0.5f,  0.5f,  0.0f,  0.0f, 1.0f,
+-0.5f,  0.5f,  0.5f,  0.0f,  0.0f, 1.0f,
+-0.5f, -0.5f,  0.5f,  0.0f,  0.0f, 1.0f,
 
-    -0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-    -0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-    -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-    -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-    -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-    -0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+-0.5f,  0.5f,  0.5f, -1.0f,  0.0f,  0.0f,
+-0.5f,  0.5f, -0.5f, -1.0f,  0.0f,  0.0f,
+-0.5f, -0.5f, -0.5f, -1.0f,  0.0f,  0.0f,
+-0.5f, -0.5f, -0.5f, -1.0f,  0.0f,  0.0f,
+-0.5f, -0.5f,  0.5f, -1.0f,  0.0f,  0.0f,
+-0.5f,  0.5f,  0.5f, -1.0f,  0.0f,  0.0f,
 
-     0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-     0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-     0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-     0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
+0.5f,  0.5f,  0.5f,  1.0f,  0.0f,  0.0f,
+0.5f,  0.5f, -0.5f,  1.0f,  0.0f,  0.0f,
+0.5f, -0.5f, -0.5f,  1.0f,  0.0f,  0.0f,
+0.5f, -0.5f, -0.5f,  1.0f,  0.0f,  0.0f,
+0.5f, -0.5f,  0.5f,  1.0f,  0.0f,  0.0f,
+0.5f,  0.5f,  0.5f,  1.0f,  0.0f,  0.0f,
 
-    -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
-     0.5f, -0.5f, -0.5f,  1.0f, 1.0f,
-     0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-     0.5f, -0.5f,  0.5f,  1.0f, 0.0f,
-    -0.5f, -0.5f,  0.5f,  0.0f, 0.0f,
-    -0.5f, -0.5f, -0.5f,  0.0f, 1.0f,
+-0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,
+0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,
+0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,
+0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,
+-0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,
+-0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,
 
-    -0.5f,  0.5f, -0.5f,  0.0f, 1.0f,
-     0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-     0.5f,  0.5f,  0.5f,  1.0f, 0.0f,
-    -0.5f,  0.5f,  0.5f,  0.0f, 0.0f,
-    -0.5f,  0.5f, -0.5f,  0.0f, 1.0f
+-0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f,
+0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f,
+0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,
+0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,
+-0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,
+-0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f
 };
 
 Engine::Engine() : camera(glm::vec3(0.0f, 0.0f, 3.0f))
@@ -143,11 +145,12 @@ void Engine::InitializeGL()
 
     glVertexAttribPointer(
         0, 3, GL_FLOAT, GL_FALSE,
-        5 * sizeof(float),
+        6 * sizeof(float),
         (void*)0
     );
-
     glEnableVertexAttribArray(0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
+    glEnableVertexAttribArray(1);
 
     glBindVertexArray(gl.LightCubeVAO);
 
@@ -155,7 +158,7 @@ void Engine::InitializeGL()
 
     glVertexAttribPointer(
         0, 3, GL_FLOAT, GL_FALSE,
-        5 * sizeof(float),
+        6 * sizeof(float),
         (void*)0
     );
 
@@ -188,8 +191,7 @@ void Engine::RenderGL()
 
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    float aspectRatio = static_cast<float>(screenWidth) /
-                        static_cast<float>(screenHeight);
+    float aspectRatio = static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
 
     glm::mat4 projection = glm::perspective(
         glm::radians(camera.GetFov()),
@@ -211,6 +213,9 @@ void Engine::RenderGL()
         "lightColor",
         1.0f, 1.0f, 1.0f
     );
+
+    gl.lightingShader->setVec3("lightPos", gl.lightPos);
+    gl.lightingShader->setVec3("viewPos", camera.Position);
 
     gl.lightingShader->setMat4("projection", projection);
     gl.lightingShader->setMat4("view", view);
